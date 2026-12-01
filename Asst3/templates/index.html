@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Family Trivia Quiz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Modern Family Trivia Quiz</h1>
+
+        {% if returning_user %}
+            <h2>Welcome back, {{ username }}!</h2>
+            <p>Ready to test your Modern Family knowledge again?</p>
+        {% else %}
+            <h2>Welcome!</h2>
+            <p>Enter your name to get started with the quiz.</p>
+
+            {% if error %}
+                <p class="incorrect">{{ error }}</p>
+            {% endif %}
+
+            <form action="{{ url_for('index') }}" method="POST">
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter your name"
+                    required
+                    maxlength="30"
+                >
+                <button type="submit">Start Quiz</button>
+            </form>
+        {% endif %}
+
+        {% if returning_user %}
+            <a href="{{ url_for('start_quiz') }}" class="button">
+                Start Quiz
+            </a>
+
+            <!-- Allow returning users to update their name. -->
+            <h3>Change Your Name</h3>
+
+            <form action="{{ url_for('change_name') }}" method="POST">
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter a new name"
+                    required
+                    maxlength="30"
+                >
+                <button type="submit">Update Name</button>
+            </form>
+        {% endif %}
+
+        {% if history %}
+            <h3>Your Previous Scores</h3>
+            <ul>
+                {% for result in history %}
+                    <li>
+                        {{ result.score }}/{{ result.total_questions }}
+                        — {{ result.date }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+</body>
+</html>

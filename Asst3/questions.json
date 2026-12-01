@@ -1,0 +1,63 @@
+
+{
+    "What is Phil Dunphy's job?": {
+        "answers": [
+            "Real estate agent",
+            "Lawyer",
+            "Doctor",
+            "Teacher"
+        ],
+        "correct_answer": "Real estate agent",
+        "explanation": "Phil Dunphy works as a real estate agent, helping people buy and sell homes."
+    },
+    "What is the name of Jay's dog?": {
+        "answers": [
+            "Stella",
+            "Lily",
+            "Daisy",
+            "Luna"
+        ],
+        "correct_answer": "Stella",
+        "explanation": "Stella is Jay and Gloria's French bulldog. Jay eventually becomes very attached to her."
+    },
+    "Who is Gloria's son?": {
+        "answers": [
+            "Manny",
+            "Luke",
+            "Mitchell",
+            "Cameron"
+        ],
+        "correct_answer": "Manny",
+        "explanation": "Manny Delgado is Gloria's son from her previous marriage to Javier Delgado."
+    },
+    "What instrument does Manny enjoy playing?": {
+        "answers": [
+            "Piano",
+            "Drums",
+            "Violin",
+            "Guitar"
+        ],
+        "correct_answer": "Piano",
+        "explanation": "Manny enjoys playing the piano and is interested in music and the arts."
+    },
+    "What is the name of Mitchell and Cameron's daughter?": {
+        "answers": [
+            "Lily",
+            "Alex",
+            "Haley",
+            "Claire"
+        ],
+        "correct_answer": "Lily",
+        "explanation": "Mitchell and Cameron adopt Lily, their daughter, from Vietnam in the first episode of the series."
+    },
+    "What is Claire Dunphy's maiden name?": {
+        "answers": [
+            "Pritchett",
+            "Tucker",
+            "Delgado",
+            "Marshall"
+        ],
+        "correct_answer": "Pritchett",
+        "explanation": "Claire's maiden name is Pritchett because she is Jay Pritchett's daughter. She uses the surname Dunphy after marrying Phil."
+    }
+}

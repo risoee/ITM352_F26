@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Quiz Completed!</h1>
+
+        <h2>Great job, {{ username }}!</h2>
+
+        <div class="score">
+            <h2>Your Score</h2>
+            <p>{{ score }} / {{ total_questions }}</p>
+            <p>{{ percentage }}%</p>
+        </div>
+
+        <div class="result-details">
+            <p><strong>Correct answers:</strong> {{ correct_count }}</p>
+            <p><strong>Incorrect answers:</strong> {{ incorrect_count }}</p>
+            <p><strong>Time taken:</strong> {{ time_taken }}</p>
+        </div>
+
+        <div class="improvement">
+            <h3>Areas for Improvement</h3>
+            {% if incorrect_questions %}
+                <ul>
+                    {% for item in incorrect_questions %}
+                        <li>
+                            <strong>{{ item.question }}</strong>
+                            <p>Correct answer: {{ item.correct_answer }}</p>
+                            <p>{{ item.explanation }}</p>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>Perfect score! You answered every question correctly!</p>
+            {% endif %}
+        </div>
+
+        <a href="{{ url_for('index') }}" class="button">
+            Return Home
+        </a>
+    </div>
+</body>
+</html>

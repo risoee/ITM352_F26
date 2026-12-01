@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Family Trivia</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Modern Family Trivia</h1>
+
+        <p>Question {{ question_number }} of {{ total_questions }}</p>
+
+        <h2>{{ question.question }}</h2>
+
+        {% if not feedback %}
+            <form action="{{ url_for('answer') }}" method="POST">
+                {% for option in question.options %}
+                    <label class="answer-option">
+                        <input type="radio" name="answer" value="{{ option }}" required>
+                        {{ option }}
+                    </label>
+                {% endfor %}
+
+                <button type="submit">Submit Answer</button>
+            </form>
+        {% else %}
+            {% for option in question.options %}
+                {% if option == feedback.correct_answer %}
+                    <div class="answer-option correct">✓ {{ option }}</div>
+                {% elif option == feedback.selected_answer %}
+                    <div class="answer-option incorrect">✗ {{ option }}</div>
+                {% else %}
+                    <div class="answer-option">{{ option }}</div>
+                {% endif %}
+            {% endfor %}
+
+            <div class="feedback {{ 'correct' if feedback.is_correct else 'incorrect' }}">
+                <h3>
+                    {% if feedback.is_correct %}
+                        Correct!
+                    {% else %}
+                        Incorrect!
+                    {% endif %}
+                </h3>
+
+                {% if not feedback.is_correct %}
+                    <p><strong>Correct answer:</strong> {{ feedback.correct_answer }}</p>
+                {% endif %}
+
+                <p>{{ feedback.explanation }}</p>
+
+                <form action="{{ url_for('next_question') }}" method="POST">
+                    <button type="submit">Next Question</button>
+                </form>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

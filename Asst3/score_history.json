@@ -1,0 +1,43 @@
+{
+    "users": {
+        "182cc4092db040689b3edcb9c9ebc16e": [
+            {
+                "score": 5,
+                "total_questions": 6,
+                "date": "2026-11-17 09:50"
+            }
+        ],
+        "99d243565cde4112876355f8a2a840f9": [
+            {
+                "score": 4,
+                "total_questions": 6,
+                "date": "2026-11-17 10:09"
+            },
+            {
+                "score": 5,
+                "total_questions": 6,
+                "date": "2026-11-17 17:21"
+            },
+            {
+                "score": 5,
+                "total_questions": 6,
+                "date": "2026-11-17 17:28"
+            },
+            {
+                "score": 3,
+                "total_questions": 6,
+                "date": "2026-11-18 13:26"
+            },
+            {
+                "score": 5,
+                "total_questions": 6,
+                "date": "2026-11-18 18:43"
+            },
+            {
+                "score": 4,
+                "total_questions": 6,
+                "date": "2026-11-18 18:59"
+            }
+        ]
+    }
+}
